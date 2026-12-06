@@ -11,6 +11,7 @@ description: 设计、实现或验收油猴、独立 Web 与 Electron 的 React 
 | --- | --- |
 | 规划布局或制作原型 | [Apple HIG](../apple-hig-review/SKILL.md) 的项目约定与 Design improvement mode。按任务支持的设备和窗口尺寸规划；需要可操作原型时实现主要操作。 |
 | 实现 React 组件与主题 | [React 原生组件](references/react.md)，确定语义控件、CSS 变量与依赖。 |
+| 处理加载、校验或结果变化导致的控件位移 | [交互靶点漂移](references/interactive-layout-shift.md)，按场景选择布局并复验。 |
 | 将界面注入油猴宿主 | [油猴适配](references/userscript.md)，处理挂载、样式与弹层隔离。 |
 | 开发独立 Web 或 Electron | [Web 与桌面](references/web-desktop.md)，区分浏览器页面和桌面壳的职责。 |
 | 实现手势、动效或操作反馈 | [Apple Design](../apple-design/SKILL.md)。拖动跟随指针，回弹可中断，并提供键盘或其他等价操作。 |
