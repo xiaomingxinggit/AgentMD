@@ -1,0 +1,37 @@
+{
+  "name": "personalai-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared React starter for the Web and Electron.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist-electron/main/index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "vite --host 127.0.0.1",
+    "dev:desktop": "vite --config vite.desktop.config.ts",
+    "build": "npm run build:web",
+    "build:web": "npm run typecheck && vite build",
+    "build:desktop": "npm run typecheck && vite build --config vite.desktop.config.ts && electron-builder --publish never",
+    "preview:web": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "19.2.16",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "electron": "42.1.0",
+    "electron-builder": "26.8.1",
+    "typescript": "6.0.3",
+    "vite": "8.0.16",
+    "vite-plugin-electron": "1.0.1"
+  }
+}

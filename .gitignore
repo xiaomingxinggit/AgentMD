@@ -1,7 +1,8 @@
 node_modules/
 dist/
-output/
-.playwright-cli/
-*.tsbuildinfo
-*.local
-.DS_Store
+dist-electron/
+release/
+coverage/
+playwright-report/
+test-results/
+*.log

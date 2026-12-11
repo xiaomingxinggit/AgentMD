@@ -1,22 +1,12 @@
 # AGENTS.md
 
-本仓库是个人 AI 技能与工作流库，用于积累和复用不同领域的能力。技能目录代表可选能力，按当前任务加载；将技能用于其他已有项目时，优先遵循目标项目的 `AGENTS.md`。
+本项目采用 PersonalAI 的项目级工作流。已有项目的规则优先，包含当前目录适用的 `AGENTS.md` 或 `AGENTS.override.md`。
 
-- **回答方式**　默认用简明中文和 Markdown 表格，第一行数据给结论。简单问题一行即可。用户指定格式时，按其要求输出。
-- **工作方式**　先确认目标、现状和完成条件，说明影响结果的假设。只有不同理解会实质改变交付时才提问。做满足需求的最小改动，保留用户已有工作，通过实际使用入口验证结果并如实报告。
-- **遇到阻塞**　逻辑冲突或安全漏洞阻碍实现时，暂停受影响的改动，说明原因并给出可行替代方案。
+- 默认用简明中文。按任务规模选择流程，并通过实际入口验证交付。
 
-## 技能与工作流按需使用
+<!-- personalai:start -->
+## PersonalAI 工作流
 
-按当前任务选用下列入口。只在进入对应步骤时读取正文，再按正文指引查阅相关资料。
-
-| 任务 | 技能入口 |
-| --- | --- |
-| 编写、审查、修复或重构代码 | [Karpathy 编程指南](.agents/skills/karpathy-guidelines/SKILL.md) |
-| 设计、实现或验收界面 | [界面设计与 HIG 验收](.agents/skills/project-ui/SKILL.md) |
-| 制作架构图、流程图、时序图或关系图等独立图解 | [图解生成](.agents/skills/diagram-design/SKILL.md) |
-| 为新项目确定 Git 仓库边界，或恢复任务所需的上游技能 | [项目初始化与技能恢复](.agents/skills/project-setup/SKILL.md) |
-| 交付变更摘要、比较方案或编写分步说明 | [交付排版](.agents/skills/project-delivery/SKILL.md) |
-| 用户点名工作流，或任务匹配已登记的固定流程 | [工作流索引](workflows/README.md) |
-
-新增能力时，将专业规则放在对应技能中，将跨步骤的任务编排放在工作流中。根规则只保留通用协作约定和必要入口；技术栈、视觉风格及运行环境由匹配的技能或工作流按任务确定。
+- 开发任务先读 [PersonalAI 指南](.agents/PERSONALAI.md) 与仓库内的 [using-superpowers](.agents/skills/superpowers/using-superpowers/SKILL.md)，再按 [开发工作流](workflows/development.md) 选择技能。
+- 界面设计、实现与验收查阅 [project-ui](.agents/skills/project-ui/SKILL.md)。项目约定决定技术栈、运行环境和视觉风格。
+<!-- personalai:end -->

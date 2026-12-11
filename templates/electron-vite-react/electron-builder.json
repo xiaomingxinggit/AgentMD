@@ -1,0 +1,22 @@
+{
+  "appId": "local.personalai.starter",
+  "productName": "PersonalAI",
+  "asar": true,
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/desktop/**",
+    "dist-electron/**"
+  ],
+  "win": {
+    "target": "nsis",
+    "signAndEditExecutable": false
+  },
+  "mac": {
+    "target": "zip"
+  },
+  "linux": {
+    "target": "AppImage"
+  }
+}

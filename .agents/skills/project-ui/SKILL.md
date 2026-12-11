@@ -5,7 +5,7 @@ description: 设计、实现或验收油猴、独立 Web 与 Electron 的 React 
 
 # 项目界面开发
 
-根据需求确定运行环境、目标视口和本次交付范围，再读取相应资料。技术选型集中在 [React 原生组件约定](references/react.md)，不在各设计技能中重复定义。
+先遵循目标项目的 `AGENTS.md` 和当前任务要求。确定运行环境、目标视口和交付范围，再按步骤读取资料。共享的渲染与组件要求见 [React 原生组件约定](references/react.md)。
 
 | 进入哪个步骤 | 按需读取 |
 | --- | --- |
@@ -15,7 +15,7 @@ description: 设计、实现或验收油猴、独立 Web 与 Electron 的 React 
 | 将界面注入油猴宿主 | [油猴适配](references/userscript.md)，处理挂载、样式与弹层隔离。 |
 | 开发独立 Web 或 Electron | [Web 与桌面](references/web-desktop.md)，区分浏览器页面和桌面壳的职责。 |
 | 实现手势、动效或操作反馈 | [Apple Design](../apple-design/SKILL.md)。拖动跟随指针，回弹可中断，并提供键盘或其他等价操作。 |
-| 制作玻璃材质 | [材质接入](references/materials.md)，再按需要读取 Xenit 的材质与折射资料。 |
+| 项目采用 Liquid Glass 时 | [材质接入](references/materials.md)，再按需要读取 Xenit 的材质与折射资料。 |
 | 交付或审查界面 | [界面验收](references/acceptance.md)，按影响范围调用 HIG 并运行验证。 |
 
-只加载当前步骤相关的资料。Web 任务不默认增加桌面壳；桌面任务不自动扩展移动端。
+只加载当前步骤相关的资料。按项目指定的平台和交付范围进行实现与验收。技能来源和恢复位置见 [UI 技能来源](references/skill-sources.md)。

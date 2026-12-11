@@ -1,14 +1,10 @@
-# 独立 Web 与 Electron
+# Web 与 Electron
 
-共同的渲染层使用 [React 原生组件约定](react.md)。根据交付物选择下面的路线，不把跨平台需求自动等同于需要桌面打包。
+新建 Web 或 Desktop 项目时，PersonalAI 提供基于 [electron-vite/electron-vite-react](https://github.com/electron-vite/electron-vite-react) 的模板。两端共享 [React、TypeScript 和 HTML/CSS 渲染层](react.md)，按目标平台分别运行和构建。已有项目优先遵循其 `AGENTS.md` 和现有技术栈。
 
-| 交付目标 | 路线 |
+| 交付目标 | 模板入口和验证 |
 | --- | --- |
-| 浏览器访问的页面或 Web 应用 | 新项目默认 React + TypeScript + Vite + npm；已有工程沿用当前工具。按明确支持的浏览器和视口设计，验证构建后的页面与资源路径。 |
-| 可安装或可打包为 exe 的桌面应用 | 使用 Electron + React + npm，尽量复用 Web 渲染层。仅在任务包含桌面交付时加入 Electron 和打包配置。 |
+| Web | `npm run dev:web` 在浏览器中运行，`npm run build:web` 生成 Web 产物。实际预览构建后的页面，检查资源路径和约定视口。 |
+| Desktop | `npm run dev:desktop` 启动 Electron，`npm run build:desktop` 构建桌面产物。使用目标系统上的应用窗口及打包产物验证文件、窗口、菜单和快捷键等实际功能。 |
 
-Electron 的文件、窗口与系统能力由主进程处理，经预加载层提供范围明确的接口；页面组件不直接获得完整 Node.js 能力。系统菜单、快捷键、窗口大小和文件交互按目标操作系统验证。
-
-桌面专用任务按约定的窗口尺寸实现；移动布局只在任务范围包含移动端时设计。双端任务可共享组件，但不要为尚未需要的平台增加适配层。
-
-浏览器预览仅能验证渲染界面。声称桌面应用可用或 exe 已完成前，应运行实际桌面入口，并按要求构建与启动对应系统的产物。
+渲染层使用浏览器可用的 API 和组件。桌面系统能力放在 Electron 主进程，经 preload 向渲染层暴露范围明确的接口。具有桌面调用的共享组件应在浏览器中提供合适的替代行为。项目需要服务端 API、鉴权或数据库时，按项目需求单独选型和验证。

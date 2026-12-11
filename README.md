@@ -1,37 +1,39 @@
-# AgentMD · 个人 AI 技能与工作流库
+# PersonalAI
 
-集中维护个人使用的 AI 协作约定、技能、工作流和示例，按实际需求持续扩充。能力可以覆盖开发、设计、图解、文档、研究、数据处理和日常自动化；具体可用能力以仓库中已收录的内容为准。
+这是一份按项目启用的个人 AI 脚手架。下载或克隆本仓库即可获得固定版本的 Superpowers、UI 技能和 Web／Desktop 源码模板。
 
-## 如何组织
+## 从这里创建新项目
 
-| 层级 | 位置 | 职责 |
-| --- | --- | --- |
-| 通用协作约定 | [AGENTS.md](AGENTS.md) | 回答偏好、工作原则与按需调用入口 |
-| Skill | [.agents/skills/](.agents/skills/) | 解决某一类任务的能力；入口为 `SKILL.md`，详细参考、脚本和素材随技能保存 |
-| Workflow | [workflows/](workflows/README.md) | 编排一项完整任务的步骤、输入输出与验收，可按步骤调用多个技能 |
-| 示例与验证材料 | [示例说明](docs/examples/liquid-glass.md)、对应代码与素材 | 展示或验证具体技能的效果，运行要求由该示例定义 |
+运行环境为 Node.js 22.12 或更高版本及 npm。在 PersonalAI 根目录执行以下命令。`new` 接受空目录或尚未创建的目录。
 
-日常使用先匹配任务，再读取所需入口及参考资料。普通回复遵循简明中文和 Markdown 表格偏好；专业规则仅作用于对应任务。将能力用于其他已有项目时，优先遵循目标项目的 `AGENTS.md`。
+```powershell
+node .\scripts\setup.mjs new 'D:\code\ExampleApp'
+Set-Location 'D:\code\ExampleApp'
+npm ci
+npm run dev:web
+```
 
-## 已收录技能
+在新项目根目录打开 Codex，即可从项目自己的 `AGENTS.md` 使用工作流。应用以 [electron-vite-react 模板](templates/electron-vite-react/) 为基础，Web 和桌面共享同一套 React + TypeScript 界面。
 
-| 能力 | 技能入口 | 用途 |
-| --- | --- | --- |
-| 通用交付 | [project-delivery](.agents/skills/project-delivery/SKILL.md) | 简洁中文、表格、方案比较与变更说明 |
-| 项目与技能维护 | [project-setup](.agents/skills/project-setup/SKILL.md) | Git 仓库边界、缺失技能恢复与来源记录 |
-| 编码 | [karpathy-guidelines](.agents/skills/karpathy-guidelines/SKILL.md) | 编写、审查和重构代码时保持改动清晰、精简、可验证 |
-| 图解 | [diagram-design](.agents/skills/diagram-design/SKILL.md) | 架构图、流程图、关系图等独立图解与格式导出 |
-| 界面开发 | [project-ui](.agents/skills/project-ui/SKILL.md) | 按油猴、Web、桌面任务路由技术实现与界面验收 |
-| 界面规划与审查 | [apple-hig-review](.agents/skills/apple-hig-review/SKILL.md) | 布局、线框原型、可访问性与 HIG 验收 |
-| 交互与动效 | [apple-design](.agents/skills/apple-design/SKILL.md) | 手势、弹簧动画、操作反馈与过渡 |
-| 视觉材质 | [apple-liquid-glass](.agents/skills/apple-liquid-glass/SKILL.md) | Liquid Glass 材质、折射、高光与可读性回退 |
+| 命令 | 用途 |
+| --- | --- |
+| `npm run dev:web` | 启动浏览器版开发服务 |
+| `npm run build:web` | 构建可静态部署的 Web 产物 |
+| `npm run dev:desktop` | 打开 Electron 开发窗口 |
+| `npm run build:desktop` | 构建并打包当前目标系统的桌面应用 |
+| `npm run typecheck` | 检查 TypeScript |
 
-各技能保持独立；界面任务通过 `project-ui` 组合所需设计能力。外部技能的固定版本、许可和本地适配见[技能来源与恢复方法](.agents/skills/project-setup/references/skill-sources.md)。
+## 接入已有项目
 
-## 工作流与扩展
+```powershell
+node .\scripts\setup.mjs import 'D:\code\ExistingApp'
+```
 
-[工作流索引](workflows/README.md)用于收录需要重复执行的完整流程，目前尚未登记具体工作流。新增一项能力时，根据实际用途选择位置：可复用的专业方法放进 skill，多步骤任务的组合放进 workflow，详细资料留在对应目录并按需读取。
+`import` 接入项目级技能和工作流。已有 `AGENTS.md` 或 `AGENTS.override.md` 时，保留原有内容并补充一条 PersonalAI 入口。项目自己的技术栈、约定和验收方式优先。导入可以重复运行。遇到同路径但内容不同的文件时，脚本会列出冲突并停止。
 
-## 现有示例
+## 工作流与技术约定
 
-[Liquid Glass 原生组件实验室](docs/examples/liquid-glass.md)用于验证界面与材质技能，包含运行命令、交互说明和素材来源。其 React、TypeScript、npm 运行要求适用于该示例。
+- [PersonalAI 项目指南](.agents/PERSONALAI.md) 是项目级入口。
+- [开发工作流](workflows/development.md) 使用 Superpowers `v7.0.2` 组织需求、计划、实施、调试、评审和验证。
+- [project-ui](.agents/skills/project-ui/SKILL.md) 组合 Apple HIG、交互动效和材质技能。Liquid Glass 由项目按需选用。
+- [Web 与 Electron 约定](.agents/skills/project-ui/references/web-desktop.md) 描述双端入口、系统能力边界和验收。服务端 API、鉴权与数据库由具体项目选型。

@@ -1,6 +1,6 @@
 # Liquid Glass 材质接入
 
-材质依据使用 [Xenit 的 Apple Liquid Glass 技能](../../apple-liquid-glass/SKILL.md)。先确定当前任务的材质范围，再读取该技能的 tokens、materials 或平台实现资料。
+项目规则或当前任务选用 Liquid Glass 时，使用 [Xenit 的 Apple Liquid Glass 技能](../../apple-liquid-glass/SKILL.md)。先按目标项目的设计系统确定材质范围，再按需读取其 tokens、materials 或平台实现资料。
 
 ## 表面分工
 
